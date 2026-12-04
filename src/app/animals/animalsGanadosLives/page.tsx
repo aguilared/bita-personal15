@@ -17,7 +17,7 @@ import Typography from "@mui/material/Typography";
 import dayjs from "dayjs";
 import axios from "axios";
 import { useForm, Controller, SubmitHandler } from "react-hook-form";
-import { useOwners } from "../../../hooks/useOwnersAnimalsGanadosLives";
+import { useOwners } from "@/hooks/useOwnersAnimalsGanadosLives";
 import Image from "next/image";
 import Select, { StylesConfig } from "react-select";
 

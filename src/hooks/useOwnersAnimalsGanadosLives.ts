@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import getOwners from "../services/getOwnersAnimalsGanadosLives";
+import getOwners from "@/services/getOwnersAnimalsGanadosLives";
 
 export interface IOwner {
   label: string;
