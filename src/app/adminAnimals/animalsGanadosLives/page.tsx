@@ -4,7 +4,6 @@ import { Box, Button, Modal, Typography } from "@mui/material";
 import Container from "@/components/Container";
 import { Controller, useForm } from "react-hook-form";
 import useUser from "@/hooks/useUser";
-
 import {
   useQuery,
   QueryClient,
@@ -14,7 +13,7 @@ import {
 import axios from "axios";
 import dayjs from "dayjs";
 import Image from "next/image";
-import { useOwners } from "@/hooks/useOwnersAnimalsGanadosLives";
+import { useOwners } from "@/hooks/useOwners";
 import { useClases } from "@/hooks/useClases";
 import { useVacas } from "@/hooks/useVacas";
 import AnimalEdit from "@/components/Animals/AnimalEdit";
@@ -22,6 +21,8 @@ import toast, { Toaster } from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { IoMdClose } from "react-icons/io";
 import Link from "next/link";
+import { useGanados } from "@/hooks/useGanados"; //select owners
+
 import Select, { StylesConfig } from "react-select";
 
 const DATABASEURL = process.env.NEXT_PUBLIC_API_URL;
@@ -111,7 +112,7 @@ const Animals = (): React.JSX.Element => {
   const { status, data, error, isLoading, refetch } = useQuery({
     queryKey: ["AnimalsAdmin"],
     queryFn: async () => {
-      const data = await axios.get(`${DATABASEURL}animals/lives`);
+      const data = await axios.get(`${DATABASEURL}ganados/lives`);
       return data.data;
     },
   });
@@ -127,6 +128,7 @@ const Animals = (): React.JSX.Element => {
   }, [data, status]);
 
   //console.log("DATA", data);
+  const { ganados } = useGanados();
   const [ownerId, setOwnerId] = useState(0);
   const [bitacoraSearch, setBitacoraSearch] = useState();
   const [datafilter, setDatafilter] = useState([]);
@@ -362,7 +364,7 @@ const Animals = (): React.JSX.Element => {
     <Container>
       <div className="flex rounded items-center justify-between flex-wrap bg-gray-500">
         <div className="flex-grow text-left text-gray-100 px-3 py-1 m-2 ">
-          {" Admin Animals - Ganados Lives "}
+          {" Admin Ganados Live "}
         </div>
         <div className="flex-grow text-right px-3 py-1 m-2 text-gray-100">
           <Button color="success" variant="contained" onClick={modalCreateOpen}>
@@ -381,8 +383,8 @@ const Animals = (): React.JSX.Element => {
             render={({ field: { onChange, value, name, ref } }) => {
               return (
                 <Select
-                  defaultValue={{ label: "Dueno", value: 0 }}
-                  options={owners}
+                  defaultValue={{ label: "Propietario", value: 0 }}
+                  options={ganados}
                   name={name}
                   styles={customStyles}
                   placeholder="Select a owner"
@@ -419,7 +421,7 @@ const Animals = (): React.JSX.Element => {
           </svg>
         </button>
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-1">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
         {data && data?.length > 0 ? (
           datafilter?.map((animal: any, index: number) => {
             const nroEnConsulta = index + 1;
@@ -428,7 +430,13 @@ const Animals = (): React.JSX.Element => {
                 className="flex rounded items-left bg-gray-100 mb-1 shadow"
                 key={animal.id}
               >
-                <div className="inline-block text-gray-700 text-left px-1 py-0 m-0">
+                <div
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    height: "240px",
+                  }}
+                >
                   <a
                     href={"/static/images/" + `${animal.id}` + ".jpg"}
                     target={"_blank"}
@@ -436,9 +444,10 @@ const Animals = (): React.JSX.Element => {
                   >
                     <Image
                       src={"/static/images/" + `${animal.id}` + ".jpg"}
-                      alt="my Image"
-                      width="212"
-                      height="188"
+                      fill
+                      alt={`Animal ${animal.id}`}
+                      style={{ objectFit: "cover" }}
+                      sizes="(max-width: 150px) 100vw, 33vw"
                     />
                   </a>
                 </div>
@@ -455,7 +464,7 @@ const Animals = (): React.JSX.Element => {
                     ID:&nbsp; {animal.id},{" "}
                   </a>{" "}
                   {animal.clase.id}&nbsp; {animal.clase.description}:&nbsp;
-                  <b> {animal.name}</b>, &nbsp; Dueno=
+                  <b> {animal.name}</b>, &nbsp; Propietario=
                   {animal.owner.name}. &nbsp; <br />
                   Nacimiento=
                   {convertDate(animal.birthdate)}, Live:
@@ -492,14 +501,7 @@ const Animals = (): React.JSX.Element => {
                   Info= {animal.info} &nbsp;
                   <br />
                 </div>
-                <td className="border px-2 py-2  text-gray-500 dark:text-white">
-                  <Link
-                    href={`/animalss/animals/1?id=${encodeURIComponent(
-                      animal.id,
-                    )}`}
-                    passHref
-                  ></Link>
-                </td>
+
                 <div className="inline-block text-gray-700 text-right px-1 py-1 m-0">
                   <button
                     onClick={() => seleccionarAnimalE(animal, "Edit")}
@@ -641,7 +643,7 @@ const Animals = (): React.JSX.Element => {
                   className="block uppercase tracking-wide text-xs font-bold mb-2"
                   htmlFor="owner_id"
                 >
-                  Dueno
+                  Propietario
                 </label>
                 <Controller
                   name="owner_id"

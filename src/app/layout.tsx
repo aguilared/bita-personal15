@@ -142,7 +142,7 @@ export default function RootLayout({
                             className="group text-[16px] leading-none text-violet11 rounded flex items-center h-6.25 px-2.5 relative select-none outline-none data-[state=open]:bg-violet4 data-[state=open]:text-violet11 data-highlighted:bg-linear-to-br data-highlighted:from-violet9 data-highlighted:to-violet10 data-highlighted:text-violet1 data-highlighted:data-[state=open]:text-violet1 data-disabled:text-mauve8 data-disabled:pointer-events-none"
                           >
                             <Link
-                              href="/adminAnimals/GanadosLives"
+                              href="/adminAnimals/animalsGanadosLives"
                               target="_blank"
                             >
                               GanadosLives
