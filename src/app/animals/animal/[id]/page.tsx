@@ -65,7 +65,7 @@ const BitaEventCard = (props: any): JSX.Element => {
       <Card sx={{ maxWidth: 745, bgcolor: "neutral.900" }} color="neutral">
         <CardContent sx={{ flex: "1 0 auto" }}>
           <div>
-            <h3 className="text-2xl tahoma font-extrabold tracking-widest text-gray-500">
+            <h3 className="text-2xl font-extrabold tracking-widest text-gray-500">
               {clase}: {name}
             </h3>
           </div>
@@ -96,7 +96,8 @@ const BitaEventCard = (props: any): JSX.Element => {
           <Typography variant="h6" component="h2">
             Madre: {mother},{" "}
             <a
-              href={`/animals/${encodeURIComponent(motherid)}`}
+              className="text-blue-500 hover:text-blue-700"
+              href={`/animal/${encodeURIComponent(motherid)}`}
               target={"_blank"}
               rel="noreferrer"
             >

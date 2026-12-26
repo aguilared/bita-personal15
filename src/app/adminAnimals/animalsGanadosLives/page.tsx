@@ -456,7 +456,7 @@ const Animals = (): React.JSX.Element => {
                   <span>#{nroEnConsulta} -</span>
                   <a
                     className="bg-blue-200 rounded underline hover:underline hover:underline-offset-4"
-                    href={`/animals/${encodeURIComponent(animal.id)}`}
+                    href={`/animals/animal/4?id=${encodeURIComponent(animal.id)}`}
                     target={"_blank"}
                     rel="noreferrer"
                   >
@@ -488,7 +488,7 @@ const Animals = (): React.JSX.Element => {
                   Madre: {animal.mother},{" "}
                   <a
                     className="bg-blue-200 rounded underline hover:underline hover:underline-offset-4"
-                    href={`/animalss/animals/4?id=${encodeURIComponent(
+                    href={`/animals/animal/4?id=${encodeURIComponent(
                       animal.mother_id,
                     )}`}
                     target={"_blank"}
