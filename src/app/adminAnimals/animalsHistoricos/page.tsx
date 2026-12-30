@@ -97,8 +97,6 @@ const style = {
 };
 
 const Animals = (): React.JSX.Element => {
-  const router = useRouter();
-
   const { isUser } = useUser();
 
   useEffect(() => {
@@ -452,56 +450,6 @@ const Animals = (): React.JSX.Element => {
                       sizes="(max-width: 150px) 100vw, 33vw"
                     />
                   </a>
-                </div>
-
-                <div className="w-4/5 inline-block text-gray-700 text-left text-base px-1 py-0 m-0">
-                  <span>#{nroEnConsulta} -</span>
-                  <a
-                    className="bg-blue-200 rounded underline hover:underline hover:underline-offset-4"
-                    href={`/animals/animal/4?id=${encodeURIComponent(animal.id)}`}
-                    target={"_blank"}
-                    rel="noreferrer"
-                  >
-                    {" "}
-                    ID:&nbsp; {animal.id},{" "}
-                  </a>{" "}
-                  {animal.clase.id}&nbsp; {animal.clase.description}:&nbsp;
-                  <b> {animal.name}</b>, &nbsp; Propietario=
-                  {animal.owner.name}. &nbsp; <br />
-                  Nacimiento=
-                  {convertDate(animal.birthdate)}, Live:
-                  {animal.live! ? (
-                    <input
-                      type="checkbox"
-                      checked
-                      placeholder="Live"
-                      onChange={() => console.log("change")}
-                      className="mx-3"
-                    />
-                  ) : (
-                    <input
-                      type="checkbox"
-                      placeholder="Live"
-                      className="mx-3"
-                    />
-                  )}{" "}
-                  <br />
-                  Tipo animal: <b>{animal.clase.description}</b> <br />
-                  Madre: {animal.mother},{" "}
-                  <a
-                    className="bg-blue-200 rounded underline hover:underline hover:underline-offset-4"
-                    href={`/animals/animal/4?id=${encodeURIComponent(
-                      animal.mother_id,
-                    )}`}
-                    target={"_blank"}
-                    rel="noreferrer"
-                  >
-                    {" "}
-                    motherID:&nbsp; {animal.mother_id},{" "}
-                  </a>{" "}
-                  <br />
-                  Info= {animal.info} &nbsp;
-                  <br />
                 </div>
 
                 <div className="inline-block text-gray-700 text-right px-1 py-1 m-0">

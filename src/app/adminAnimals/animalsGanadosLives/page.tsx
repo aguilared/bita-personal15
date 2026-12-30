@@ -585,7 +585,7 @@ const Animals = (): React.JSX.Element => {
           <Typography id="modal-modal-description" sx={{ mt: 2 }}>
             <form
               name="create"
-              className="w-full max-w-lg  bg-gray-600 shadow-md rounded"
+              className="w-full max-w-lg   bg-gray-200 dark:bg-slate-800 dark:text-gray-100 shadow-md rounded"
             >
               <div className="md:w-11/12 px-3 mb-6 md:mb-0">
                 <label
